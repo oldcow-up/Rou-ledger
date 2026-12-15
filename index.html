@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1E1128">
+<link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://testingcf.jsdelivr.net" crossorigin>
 <title>肉肉记账 · 下载安装</title>
 <meta name="description" content="肉肉记账 - 每日、月度双视角的本地记账 App，安卓安装包直接下载。">
 <style>
@@ -70,7 +72,10 @@
   }
   .dl:active{transform:scale(.98);filter:brightness(1.04);}
   .dl svg{width:20px;height:20px;}
-  .dl-sub{text-align:center;font-size:12.5px;color:var(--text-3);margin-bottom:26px;}
+  .dl-sub{text-align:center;font-size:12.5px;color:var(--text-3);margin-bottom:10px;}
+  .mirrors{margin:0 0 24px;text-align:center;font-size:12px;color:var(--text-3);}
+  .mirrors .cur{color:var(--gold);margin-bottom:6px;}
+  .mirrors a{color:var(--text-2);text-decoration:underline;text-underline-offset:3px;margin:0 6px;white-space:nowrap;}
 
   /* 卡片 */
   .card{
@@ -156,13 +161,22 @@
     </div>
   </div>
 
-  <a class="dl" href="https://cdn.jsdelivr.net/gh/oldcow-up/Rou-ledger@main/rourou-ledger-v1.3.apk" download="肉肉记账-v1.3.apk">
+  <a class="dl" id="dlBtn" href="https://gcore.jsdelivr.net/gh/oldcow-up/Rou-ledger@main/rourou-ledger-v1.3.apk" download="肉肉记账-v1.3.apk">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/>
     </svg>
     下载安装包
   </a>
   <p class="dl-sub">安卓手机安装，数据只存在你自己的手机里</p>
+  <div class="mirrors">
+    <div class="cur" id="dlLine">正在选择最快下载线路…</div>
+    <div>如果主按钮打不开，点这里换线路：
+      <a href="https://cdn.jsdelivr.net/gh/oldcow-up/Rou-ledger@main/rourou-ledger-v1.3.apk" target="_blank" rel="noopener">线路A</a>
+      <a href="https://gcore.jsdelivr.net/gh/oldcow-up/Rou-ledger@main/rourou-ledger-v1.3.apk" target="_blank" rel="noopener">线路B</a>
+      <a href="https://testingcf.jsdelivr.net/gh/oldcow-up/Rou-ledger@main/rourou-ledger-v1.3.apk" target="_blank" rel="noopener">线路C</a>
+      <a href="./rourou-ledger-v1.3.apk">线路D（本站）</a>
+    </div>
+  </div>
 
   <div class="card">
     <h2 class="card-title">扫码安装</h2>
@@ -205,7 +219,37 @@
   </footer>
 </div>
 
-<script src="https://cdn.jsdelivr.net/gh/oldcow-up/Rou-ledger@main/qrcode.js" onerror="this.onerror=null;this.src='qrcode.js'"></script>
+<script src="https://gcore.jsdelivr.net/gh/oldcow-up/Rou-ledger@main/qrcode.js" onerror="var s=this;s.onerror=function(){s.onerror=null;s.src='qrcode.js'};s.src='https://cdn.jsdelivr.net/gh/oldcow-up/Rou-ledger@main/qrcode.js'"></script>
+<script>
+(function(){
+  'use strict';
+  // 自动选择当前能通的最快下载线路（jsDelivr 子域名在国内时好时坏，逐个探测）
+  var btn = document.getElementById('dlBtn');
+  var line = document.getElementById('dlLine');
+  var mirrors = [
+    'https://cdn.jsdelivr.net/gh/oldcow-up/Rou-ledger@main/rourou-ledger-v1.3.apk',
+    'https://gcore.jsdelivr.net/gh/oldcow-up/Rou-ledger@main/rourou-ledger-v1.3.apk',
+    'https://testingcf.jsdelivr.net/gh/oldcow-up/Rou-ledger@main/rourou-ledger-v1.3.apk',
+    './rourou-ledger-v1.3.apk'
+  ];
+  function hostOf(u){ try { return new URL(u, location.href).hostname; } catch(e){ return u; } }
+  function probe(u){
+    return Promise.race([
+      fetch(u, {mode:'no-cors', cache:'no-store'}).then(function(){ return u; }).catch(function(){ return null; }),
+      new Promise(function(r){ setTimeout(function(){ r(null); }, 4000); })
+    ]);
+  }
+  if (btn){
+    Promise.all(mirrors.map(probe)).then(function(res){
+      var pick = null;
+      for (var i = 0; i < res.length; i++){ if (res[i]){ pick = res[i]; break; } }
+      if (!pick) pick = mirrors[mirrors.length - 1];
+      btn.href = pick;
+      if (line) line.textContent = '当前下载线路：' + hostOf(pick) + '（打不开可点下方换线路）';
+    });
+  }
+})();
+</script>
 <script>
 (function(){
   'use strict';
