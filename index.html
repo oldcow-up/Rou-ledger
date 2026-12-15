@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E1128">
+<title>肉肉记账 · 下载安装</title>
+<meta name="description" content="肉肉记账 - 每日、月度双视角的本地记账 App，安卓安装包直接下载。">
+<style>
+  :root{
+    --bg:#140d1c;
+    --surface:rgba(255,255,255,.045);
+    --line:rgba(255,255,255,.09);
+    --text:#F7F3F6;
+    --text-2:#B9AEBE;
+    --text-3:#8A7F92;
+    --cream:#FFF4EE;
+    --gold:#FFCE8F;
+    --gold-2:#FFAE55;
+    --rose:#E7587F;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100dvh;
+    background:
+      radial-gradient(120% 60% at 20% -10%, rgba(163,44,78,.55), transparent 60%),
+      radial-gradient(90% 50% at 100% 8%, rgba(120,60,160,.30), transparent 62%),
+      linear-gradient(180deg,#22132B 0%,#180E22 55%,#120B19 100%);
+    background-attachment:fixed;
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans","Microsoft YaHei",system-ui,sans-serif;
+    font-size:15px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    padding:calc(30px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom));
+  }
+  .wrap{width:100%;max-width:520px;margin:0 auto;}
+  .num{font-variant-numeric:tabular-nums;}
+
+  /* 头部 */
+  .hero{text-align:center;padding:8px 0 26px;}
+  .icon{
+    width:92px;height:92px;border-radius:26px;
+    background:linear-gradient(140deg,#1E1128,#4B1B3A 52%,#A32C4E);
+    display:grid;place-items:center;
+    margin:0 auto 18px;
+    box-shadow:0 20px 44px -18px rgba(163,44,78,.95), 0 0 0 1px rgba(255,255,255,.08);
+  }
+  .icon svg{width:56px;height:56px;display:block;}
+  h1{font-size:27px;margin:0 0 8px;letter-spacing:.5px;font-weight:700;}
+  .tagline{margin:0 0 16px;color:var(--text-2);font-size:14px;letter-spacing:.3px;}
+  .chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;}
+  .chip{
+    font-size:12px;color:var(--text-2);
+    padding:5px 12px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(255,255,255,.04);
+  }
+
+  /* 主按钮 */
+  .dl{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    width:100%;margin:26px 0 10px;
+    padding:17px 24px;border-radius:18px;
+    font-size:17px;font-weight:700;letter-spacing:.6px;
+    color:#2A1018;text-decoration:none;
+    background:linear-gradient(135deg,#FFD8A6 0%,#FFB273 45%,#F3758F 100%);
+    box-shadow:0 18px 36px -16px rgba(243,117,143,.95), inset 0 1px 0 rgba(255,255,255,.5);
+    transition:transform .16s ease, filter .2s;
+  }
+  .dl:active{transform:scale(.98);filter:brightness(1.04);}
+  .dl svg{width:20px;height:20px;}
+  .dl-sub{text-align:center;font-size:12.5px;color:var(--text-3);margin-bottom:26px;}
+
+  /* 卡片 */
+  .card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:20px;
+    margin-bottom:16px;
+  }
+  .card-title{font-size:14px;font-weight:600;margin:0 0 4px;letter-spacing:.4px;}
+  .card-desc{font-size:12.5px;color:var(--text-3);margin:0;}
+
+  /* 二维码 */
+  .qr-wrap{display:flex;gap:18px;align-items:center;margin-top:16px;}
+  .qr-box{
+    flex:0 0 auto;width:132px;height:132px;
+    background:var(--cream);border-radius:16px;
+    padding:9px;display:grid;place-items:center;
+    box-shadow:0 12px 26px -14px rgba(0,0,0,.8);
+  }
+  .qr-box svg{width:100%;height:100%;display:block;}
+  .qr-box .ph{font-size:11px;color:#7A6A72;text-align:center;line-height:1.5;padding:0 4px;}
+  .qr-info{flex:1;min-width:0;}
+  .qr-info .k{font-size:12.5px;color:var(--text-3);margin-bottom:6px;}
+  .qr-info .u{
+    font-size:12px;color:var(--gold);
+    word-break:break-all;line-height:1.5;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  .tip{
+    margin-top:12px;padding-top:12px;border-top:1px dashed rgba(255,255,255,.10);
+    font-size:12px;color:var(--text-3);line-height:1.7;
+  }
+
+  /* 步骤 */
+  .steps{list-style:none;margin:14px 0 0;padding:0;}
+  .steps li{display:flex;gap:12px;padding:10px 0;}
+  .steps li + li{border-top:1px solid rgba(255,255,255,.05);}
+  .idx{
+    flex:0 0 auto;width:24px;height:24px;border-radius:8px;
+    display:grid;place-items:center;font-size:12px;font-weight:700;
+    color:var(--gold);background:rgba(255,206,143,.12);
+    border:1px solid rgba(255,206,143,.24);
+    margin-top:2px;
+  }
+  .steps b{display:block;font-size:13.5px;font-weight:600;}
+  .steps span.d{font-size:12px;color:var(--text-3);}
+
+  /* 特性 */
+  .feats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;}
+  .feat{
+    padding:12px 14px;border-radius:14px;
+    background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
+  }
+  .feat b{display:block;font-size:13px;margin-bottom:2px;}
+  .feat span{font-size:11.5px;color:var(--text-3);}
+
+  footer{
+    text-align:center;font-size:11.5px;color:var(--text-3);
+    line-height:1.8;margin-top:22px;
+  }
+  footer b{color:var(--text-2);font-weight:500;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="icon">
+      <svg viewBox="0 0 108 108" aria-hidden="true">
+        <path fill="#FFF4EE" d="M47.9,50.4C46.3,46.4 43.8,42.9 40.9,39.7L67.1,39.7C64.2,42.9 61.7,46.4 60.1,50.4Z"/>
+        <path fill="#FFF4EE" d="M48.2,49.7C42.5,54 36.7,57.6 36.7,63.4C36.7,70.9 43.9,76 54,76C64.1,76 71.3,70.9 71.3,63.4C71.3,57.6 64.3,54 59.8,49.7Z"/>
+        <path fill="#FFD9A0" d="M47.7,47.1H60.3A1.9,1.9 0 0 1 60.3,50.8H47.7A1.9,1.9 0 0 1 47.7,47.1Z"/>
+      </svg>
+    </div>
+    <h1>肉肉记账</h1>
+    <p class="tagline">每天花在哪儿，一笔一笔记得清</p>
+    <div class="chips">
+      <span class="chip">版本 1.2</span>
+      <span class="chip">3.0 MB</span>
+      <span class="chip">安卓 6.0 以上</span>
+      <span class="chip">完全离线</span>
+    </div>
+  </div>
+
+  <a class="dl" href="rourou-ledger-v1.2.apk" download="肉肉记账-v1.2.apk">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/>
+    </svg>
+    下载安装包
+  </a>
+  <p class="dl-sub">安卓手机安装，数据只存在你自己的手机里</p>
+
+  <div class="card">
+    <h2 class="card-title">扫码安装</h2>
+    <p class="card-desc">用手机相机或微信扫一扫，扫码后直接下载</p>
+    <div class="qr-wrap">
+      <div class="qr-box" id="qrBox">
+        <div class="ph">二维码<br>生成中…</div>
+      </div>
+      <div class="qr-info">
+        <div class="k">扫码后打开</div>
+        <div class="u" id="pageUrl">—</div>
+        <div class="tip">微信里扫码后如果提示「无法下载」，请点右上角「…」→「在浏览器打开」再点下载。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">安装步骤</h2>
+    <p class="card-desc">第一次装需要放开一次权限，之后就很顺</p>
+    <ol class="steps">
+      <li><span class="idx">1</span><div><b>点击下载</b><span class="d">等下载完成的提示出现</span></div></li>
+      <li><span class="idx">2</span><div><b>允许安装未知来源应用</b><span class="d">弹出提示时选「允许」或「设置」里打开开关</span></div></li>
+      <li><span class="idx">3</span><div><b>打开肉肉记账</b><span class="d">桌面出现图标，点「记一笔」开始</span></div></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">它能做什么</h2>
+    <div class="feats">
+      <div class="feat"><b>记一笔</b><span>项目 / 金额 / 备注，十秒一笔</span></div>
+      <div class="feat"><b>每日明细</b><span>当天每笔支出清清楚楚</span></div>
+      <div class="feat"><b>月度总结</b><span>每日合计 + 分类占比</span></div>
+      <div class="feat"><b>收支分开</b><span>工资、日常收入单独记</span></div>
+    </div>
+  </div>
+
+  <footer>
+    <b>不上传、不联网、不收集个人信息。</b><br>
+    账目只保存在本机，卸载或清除数据会一起消失，请自行留意。
+  </footer>
+</div>
+
+<script src="qrcode.js"></script>
+<script>
+(function(){
+  'use strict';
+  var box = document.getElementById('qrBox');
+  var urlEl = document.getElementById('pageUrl');
+
+  var url = location.href.split('#')[0];
+  urlEl.textContent = location.protocol === 'file:' ? '（部署到网上后显示网址）' : url;
+
+  function fail(msg){
+    box.innerHTML = '<div class="ph">' + msg + '</div>';
+  }
+
+  if (location.protocol === 'file:'){
+    fail('二维码需要<br>部署到网上后生成');
+    return;
+  }
+  if (typeof qrcode !== 'function'){
+    fail('二维码组件<br>加载失败');
+    return;
+  }
+
+  try {
+    var qr = qrcode(0, 'M');
+    qr.addData(url);
+    qr.make();
+    box.innerHTML = qr.createSvgTag(5, 4);
+
+    // 换成品牌配色：去掉自带白底，模块改深酒红
+    var svg = box.querySelector('svg');
+    var bg = svg && svg.querySelector('rect');
+    if (bg) bg.setAttribute('fill', 'none');
+    var mod = svg && svg.querySelector('path');
+    if (mod) mod.setAttribute('fill', '#1E1128');
+  } catch (e) {
+    fail('二维码<br>生成失败');
+  }
+})();
+</script>
+</body>
+</html>
